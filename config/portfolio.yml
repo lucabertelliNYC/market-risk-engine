@@ -1,0 +1,35 @@
+base_currency: USD
+data:
+  source: fred
+  start: '2016-01-01'
+  end: null
+  lookback_days: 500
+  backtest_days: 250
+  seed: 1729
+positions:
+  - {instrument: ES, description: E-mini S&P 500 futures exposure, data_symbol: SP500, asset_class: Equity, market_value: 425000, currency: USD, risk_limit: 0.30}
+  - {instrument: NQ, description: E-mini Nasdaq-100 futures exposure, data_symbol: NASDAQCOM, asset_class: Equity, market_value: 275000, currency: USD, risk_limit: 0.22}
+  - {instrument: YM, description: E-mini Dow futures exposure, data_symbol: DJIA, asset_class: Equity, market_value: 180000, currency: USD, risk_limit: 0.16}
+  - {instrument: UST30Y, description: 30-year US Treasury exposure, data_symbol: DGS30, asset_class: Fixed Income, market_value: 300000, currency: USD, risk_limit: 0.25, duration: 15.8, transform: yield_duration}
+  - {instrument: UST10Y, description: 10-year US Treasury exposure, data_symbol: DGS10, asset_class: Fixed Income, market_value: 350000, currency: USD, risk_limit: 0.22, duration: 8.2, transform: yield_duration}
+  - {instrument: UST2Y, description: 2-year US Treasury exposure, data_symbol: DGS2, asset_class: Fixed Income, market_value: 250000, currency: USD, risk_limit: 0.18, duration: 1.9, transform: yield_duration}
+  - {instrument: EURUSD, data_symbol: DEXUSEU, asset_class: FX, quantity: 140000, currency: EUR, risk_limit: 0.12}
+  - {instrument: GBPUSD, data_symbol: DEXUSUK, asset_class: FX, quantity: -70000, currency: GBP, risk_limit: 0.08}
+  - {instrument: USDJPY, data_symbol: DEXJPUS, asset_class: FX, quantity: 9000000, currency: JPY, risk_limit: 0.08, inverse_quote: true}
+limits:
+  portfolio_var_99: 0.040
+  expected_shortfall_975: 0.045
+  stress_loss: 0.120
+  concentration: 0.35
+  asset_class_exposure: 0.65
+  fx_exposure: 0.25
+stress_scenarios:
+  equity_shock: {Equity: -0.20}
+  rates_up_100bp: {parallel_rate_bp: 100}
+  curve_steepening: {UST30Y: -0.08, UST10Y: -0.035, UST2Y: -0.005}
+  fx_usd_rally: {EURUSD: -0.10, GBPUSD: -0.10, USDJPY: 0.10}
+  correlation_spike: {correlation_multiplier: 1.35}
+  combined_risk_off: {Equity: -0.25, Fixed Income: -0.05, EURUSD: -0.12, GBPUSD: -0.12, USDJPY: 0.12}
+historical_periods:
+  covid_2020: ['2020-02-19', '2020-03-23']
+  inflation_selloff_2022: ['2022-01-03', '2022-10-12']

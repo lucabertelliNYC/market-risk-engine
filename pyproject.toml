@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frtb-inspired-market-risk-engine"
+version = "1.0.0"
+description = "Reproducible multi-asset market risk analytics and dashboard"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.23,<3", "pandas>=2.0,<3", "scipy>=1.10,<2",
+  "statsmodels>=0.14,<1", "plotly>=5.18,<7", "streamlit>=1.30,<2",
+  "PyYAML>=6,<7"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4,<9", "reportlab>=4,<5", "pypdf>=4,<7", "pdfplumber>=0.11,<1"]
+
+[project.scripts]
+market-risk = "market_risk_engine.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

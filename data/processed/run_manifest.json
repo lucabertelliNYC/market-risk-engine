@@ -1,0 +1,20 @@
+{
+  "database": "data/database/market_risk.db",
+  "as_of": "2026-07-29",
+  "observations": 2522,
+  "gross_market_value": 2087773.2611324904,
+  "breaches": 2,
+  "provenance": {
+    "source": "Federal Reserve Economic Data (FRED)",
+    "extracted_at": "2026-07-30T23:14:58+00:00",
+    "ES": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2016-01-01&coed=2026-07-30",
+    "NQ": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2016-01-01&coed=2026-07-30",
+    "YM": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2016-01-01&coed=2026-07-30",
+    "UST30Y": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2016-01-01&coed=2026-07-30",
+    "UST10Y": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2016-01-01&coed=2026-07-30",
+    "UST2Y": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2016-01-01&coed=2026-07-30",
+    "EURUSD": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2016-01-01&coed=2026-07-30",
+    "GBPUSD": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSUK&cosd=2016-01-01&coed=2026-07-30",
+    "USDJPY": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS&cosd=2016-01-01&coed=2026-07-30"
+  }
+}
